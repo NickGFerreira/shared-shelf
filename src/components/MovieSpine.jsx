@@ -1,12 +1,12 @@
 
 
-function MovieSpine({ movie }) {
+function MovieSpine({ movie, onSelect }) {
     return (
-        <li className="movieSpine">
+        <li className="movieSpine" onClick={() => onSelect(movie)}>
             <div className="spine"></div>
             <div className="cover">
                 <h2 className="title">{movie.title}</h2>
-                <p className="genre">{movie.genre}</p>
+                <span className="genre">{movie.genre}</span>
                 <span className="year">{movie.year}</span>
                 
                 <br>

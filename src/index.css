@@ -169,5 +169,40 @@ code {
 .movieSpine:hover {
   .cover {background: linear-gradient(160deg, #9ca3af, #1a1a2e);}
   transform: scale(1.05);
+  transition: transform 0.15s;
   cursor: pointer;
+}
+
+.movieSpine.empty:hover {
+  transform: none;
+  cursor: default;
+}
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal {
+  background: #1a1a2e;
+  color: #fff;
+  padding: 1.5rem;
+  border-radius: 8px;
+  max-width: 420px;
+  width: 90%;
+}
+
+.modal h2 {
+  color: #fff;
+}
+
+.leaveForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
