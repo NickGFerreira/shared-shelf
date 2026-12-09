@@ -172,6 +172,18 @@ code {
   color: #fff;
 }
 
+.movieSpine:hover {
+  .cover {background: linear-gradient(160deg, #9ca3af, #2323c2);}
+  transform: scale(1.05);
+  transition: transform 0.15s;
+  cursor: pointer;
+}
+
+.movieSpine.empty:hover {
+  transform: none;
+  cursor: default;
+}
+
 .spine {
   width: 8%;
   background: linear-gradient(90deg, #000, #2b2b2b);
@@ -186,17 +198,12 @@ code {
   background: linear-gradient(160deg, #8d8dc8, #2323c2);
 }
 
-
-.movieSpine:hover {
-  .cover {background: linear-gradient(160deg, #9ca3af, #2323c2);}
-  transform: scale(1.05);
-  transition: transform 0.15s;
-  cursor: pointer;
+@media (max-width: 480px) {
+  .cover { padding: 0.5rem; }
 }
 
-.movieSpine.empty:hover {
-  transform: none;
-  cursor: default;
+.cover > * {
+  min-width: 0;
 }
 
 .modalBackdrop {
