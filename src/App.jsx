@@ -1,10 +1,10 @@
 import { Analytics } from "@vercel/analytics/react"
 import { useEffect, useState } from 'react'
+import { supabase } from './supabaseClient'
+import { Routes, Route, Link } from 'react-router'
 import Shelf from './components/Shelf'
 import MovieModal from './components/MovieModal'
-import { supabase } from './supabaseClient'
-
-
+import About from './pages/About'
 
 function App() {
   const [movies, setMovies] = useState([])
@@ -51,17 +51,27 @@ function App() {
 
   return (
     <>
-      <h1>Shared Shelf</h1>
+      <h1><Link to="/" className="title">Shared Shelf</Link></h1>
       <div className="infoLine">
-        <h2 className="about">About</h2>
-        <h2 className="git">GitHub</h2>
+        <Link to="/about" className="about">About</Link>
+        <a href="https://github.com/NickGFerreira/shared-shelf" className="git">Github</a>
         <h2 className="randomize">Randomize</h2>
       </div>
-        {loading ? (
-            <p>Loading shelf...</p>
-          ) : (
-            <Shelf movies={movies} onSelect={setSelectedMovie} />
-          )}      
+
+        <Routes>
+          <Route
+            path="/"
+            element={
+              loading ? (
+                <p>Loading shelf...</p>
+              ) : (
+                <Shelf movies={movies} onSelect={setSelectedMovie} />
+              )
+            }
+            />
+            <Route path="/about" element={<About />} />
+        </Routes>    
+
         {selectedMovie && (
         <MovieModal
           movie={selectedMovie}

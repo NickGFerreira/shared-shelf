@@ -58,8 +58,9 @@ body {
 }
 
 #root {
-  width: 1126px;
-  max-width: 100%;
+  width: 100%;
+  max-width: 1126px;
+  padding: 0 1rem;
   margin: 0 auto;
   text-align: center;
   min-height: 100svh;
@@ -94,6 +95,7 @@ h2 {
   }
 }
 p {
+  color: #000;
   margin: 0;
 }
 
@@ -112,22 +114,32 @@ code {
   background: var(--code-bg);
 }
 
+.title {
+  color: #000;
+  text-decoration: none;
+}
+
+.icon {
+  width: 100px;
+  height: auto;
+}
+
 .infoLine {
   display: flex;
   justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
 }
 
-.about:hover {
-  color: #324ca8;
-  cursor: pointer;
+.about, .git, .randomize {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1.5em;
+  font-weight: bold;
+  padding: 0.5rem;
 }
 
-.git:hover {
-  color: #324ca8;
-  cursor: pointer;
-}
-
-.randomize:hover {
+.about:hover, git:hover, randomize:hover {
   color: #324ca8;
   cursor: pointer;
 }
@@ -135,14 +147,22 @@ code {
 .shelf {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  grid-template-rows: repeat(3, 1fr);
   gap: 1rem;
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
+@media (max-width: 800px) {
+  .shelf { grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+}
+
+@media (max-width: 480px) {
+  .shelf { grid-template-columns: repeat(2, 1fr); }
+}
+
 .movieSpine {
+  container-type: inline;
   display: flex;
   aspect-ratio: 5 / 7;
   border-radius: 4px;
@@ -163,11 +183,12 @@ code {
   display: flex;
   flex-direction: column;
   padding: 0.75rem;
-  background: linear-gradient(160deg, #3a3a5c, #1a1a2e);
+  background: linear-gradient(160deg, #8d8dc8, #2323c2);
 }
 
+
 .movieSpine:hover {
-  .cover {background: linear-gradient(160deg, #9ca3af, #1a1a2e);}
+  .cover {background: linear-gradient(160deg, #9ca3af, #2323c2);}
   transform: scale(1.05);
   transition: transform 0.15s;
   cursor: pointer;
@@ -189,6 +210,8 @@ code {
 }
 
 .modal {
+  max-height: 90dvh;
+  overflow-y: auto;
   background: #1a1a2e;
   color: #fff;
   padding: 1.5rem;
